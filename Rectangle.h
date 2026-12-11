@@ -17,7 +17,7 @@ public:
         : BasicShape(n), length(l), width(w)
     {
         if (!isfinite(l) || !isfinite(w) || l <= 0 || w <= 0)
-            throw invalid_argument("Invalid rectangle dimensions.");
+            throw invalid_argument("Invalid rectangle dimensions");
 
         calcArea();
     }
@@ -35,12 +35,12 @@ public:
     virtual void setLength(double l)
     {
         if (!isfinite(l) || l <= 0)
-            throw invalid_argument("Invalid length.");
+            throw invalid_argument("Invalid length");
 
         double newArea = l * width;
 
         if (!isfinite(newArea))
-            throw invalid_argument("Area is too large.");
+            throw invalid_argument("Area is too large");
 
         length = l;
         calcArea();
@@ -49,12 +49,12 @@ public:
     virtual void setWidth(double w)
     {
         if (!isfinite(w) || w <= 0)
-            throw invalid_argument("Invalid width.");
+            throw invalid_argument("Invalid width");
 
         double newArea = length * w;
 
         if (!isfinite(newArea))
-            throw invalid_argument("Area is too large.");
+            throw invalid_argument("Area is too large");
 
         width = w;
         calcArea();
