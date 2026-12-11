@@ -37,7 +37,7 @@ public:
     void setName(string n)
     {
         if (n.empty())
-            throw invalid_argument("Name cannot be blank.");
+            throw invalid_argument("Name cannot be blank");
 
         name = n;
     }
