@@ -11,6 +11,11 @@ private:
     double area;
     string name;
 
+    bool validName(string n) const
+    {
+        return n.find_first_not_of(" \t\n\r") != string::npos;
+    }
+
 protected:
     void setArea(double a)
     {
@@ -20,6 +25,9 @@ protected:
 public:
     BasicShape(string n, double a = 0.0)
     {
+        if (!validName(n))
+            throw invalid_argument("Name cannot be blank");
+
         name = n;
         area = a;
     }
@@ -36,7 +44,7 @@ public:
 
     void setName(string n)
     {
-        if (n.empty())
+        if (!validName(n))
             throw invalid_argument("Name cannot be blank");
 
         name = n;

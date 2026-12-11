@@ -13,13 +13,27 @@ private:
     double radius;
     const double PI = 3.1415926535897;
 
+    bool validCenter(double value) const
+    {
+        return isfinite(value);
+    }
+
+    bool validRadius(double r) const
+    {
+        return isfinite(r) && r > 0;
+    }
+
 public:
     Circle(double x, double y, double r, string n = "Circle")
         : BasicShape(n), xCenter(x), yCenter(y), radius(r)
     {
-        if (!isfinite(x) || !isfinite(y) || !isfinite(r) || r <= 0)
-            throw invalid_argument("Invalid circle dimensions");
+        if (!validCenter(x) || !validCenter(y) || !validRadius(r))
+            throw invalid_argument("Invalid circle values");
 
+        double newArea = PI * r * r;
+
+        if (!isfinite(newArea))
+            throw invalid_argument("Area is too large");
         calcArea();
     }
 
@@ -40,7 +54,7 @@ public:
 
     void setXCenter(double x)
     {
-        if (!isfinite(x))
+        if (!validCenter(x))
             throw invalid_argument("Invalid x coordinate");
 
         xCenter = x;
@@ -48,7 +62,7 @@ public:
 
     void setYCenter(double y)
     {
-        if (!isfinite(y))
+        if (!validCenter(y))
             throw invalid_argument("Invalid y coordinate");
 
         yCenter = y;
@@ -56,7 +70,7 @@ public:
 
     void setRadius(double r)
     {
-        if (!isfinite(r) || r <= 0)
+        if (!validRadius(r))
             throw invalid_argument("Invalid radius");
 
         double newArea = PI * r * r;

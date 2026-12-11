@@ -12,13 +12,23 @@ private:
     double length;
     double width;
 
+protected:
+    bool validDimension(double value) const
+    {
+        return isfinite(value) && value > 0;
+    }
+
 public:
     Rectangle(double l, double w, string n = "Rectangle")
         : BasicShape(n), length(l), width(w)
     {
-        if (!isfinite(l) || !isfinite(w) || l <= 0 || w <= 0)
+        if (!validDimension(l) || !validDimension(w))
             throw invalid_argument("Invalid rectangle dimensions");
 
+        double newArea = l * w;
+
+        if (!isfinite(newArea))
+            throw invalid_argument("Area is too large");
         calcArea();
     }
 
@@ -34,7 +44,7 @@ public:
 
     virtual void setLength(double l)
     {
-        if (!isfinite(l) || l <= 0)
+        if (!validDimension(l))
             throw invalid_argument("Invalid length");
 
         double newArea = l * width;
@@ -48,7 +58,7 @@ public:
 
     virtual void setWidth(double w)
     {
-        if (!isfinite(w) || w <= 0)
+        if (!validDimension(w))
             throw invalid_argument("Invalid width");
 
         double newArea = length * w;

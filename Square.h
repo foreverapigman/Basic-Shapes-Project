@@ -14,7 +14,7 @@ public:
     Square(double s, string n = "Square")
         : Rectangle(s, s, n), side(s)
     {
-        if (!isfinite(s) || s <= 0)
+        if (!validDimension(s))
             throw invalid_argument("Invalid square side");
     }
 
@@ -25,7 +25,7 @@ public:
 
     void setSide(double s)
     {
-        if (!isfinite(s) || s <= 0)
+        if (!validDimension(s))
             throw invalid_argument("Invalid square side");
 
         double newArea = s * s;
